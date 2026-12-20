@@ -1,0 +1,122 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panapetty • Manual Quant Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f3;color:#153932;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1050px;margin:auto;padding:20px}header{background:#0b3834;color:white}header main{padding-block:25px 32px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.brand{font-weight:750;letter-spacing:2px;font-size:12px;display:flex;gap:10px;align-items:center}svg{width:34px;height:34px}h1,h2,p{margin:0}h1{font-size:clamp(29px,5vw,43px);letter-spacing:-1.6px;margin-top:20px}h2{font-size:19px;letter-spacing:-.4px}header p{color:#cbe3db}button,.btn{display:inline-block;font:inherit;font-weight:620;font-size:14px;cursor:pointer;border:1px solid #cedbd6;background:white;color:#16544a;border-radius:10px;padding:10px 14px}button:hover,.btn:hover{filter:brightness(.95)}.go{background:#096450;color:white;border:0}.add{background:#c3ef92;color:#163832;border:0;font-size:16px;padding:14px 20px}section,article,details{background:white;border:1px solid #dfe6e1;border-radius:16px;padding:19px;margin-bottom:15px}.grid,.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}small,.hint{display:block;color:#526e66;font-size:13px}strong{display:block;font-size:28px;letter-spacing:-1px;margin:4px 0}.tools{display:flex;flex-wrap:wrap;gap:7px}summary{font-weight:650;cursor:pointer}details p,.hint{margin:8px 0}label{display:block;font-size:14px;font-weight:550;min-width:0}input,select,textarea{appearance:none;width:100%;min-width:0;font:inherit;font-size:16px;color:#143e36;padding:10px;border:1px solid #cddbd4;border-radius:9px;background:#fff;margin-top:5px}select{appearance:auto}input:focus,select:focus,textarea:focus{outline:2px solid #208973}dialog{border:none;border-radius:18px;color:inherit;width:min(610px,96vw);max-height:94dvh;padding:0}dialog::backdrop{background:#071e1c99}form{padding:18px}.sub{font-size:13px;letter-spacing:1.2px;color:#196557;text-transform:uppercase;font-weight:750;margin:20px 0 8px}.wide{grid-column:1/-1}.strip{background:#edf6ee;border-radius:10px;padding:12px;margin:12px 0;font-size:14px}.footer{position:sticky;bottom:0;background:white;padding:12px 0 4px;border-top:1px solid #eee;margin-top:12px}.error,#del{color:#af3522}.error{font-weight:600}#del{margin-right:auto}#query{max-width:240px}table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}th,td{padding:10px 5px;border-bottom:1px solid #e6ebe8}th{font-size:12px;color:#49685e}td:first-child,th:first-child{text-align:left}.entry{border-top:1px solid #e3eae5;padding:15px 0;display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:12px;align-items:center;overflow-wrap:anywhere}.entry b{font-size:16px}.empty{text-align:center;background:#f4f8f4;border:1px dashed #bfd2c8;border-radius:14px;padding:28px 16px;margin:18px 0 2px}.empty p{margin:6px auto 16px;max-width:420px}.muted{color:#557068}.good{color:#087553}#status{margin:10px 0;overflow-wrap:anywhere}.note{color:#c3ef92;font-size:12px}.track{height:7px;border-radius:10px;background:#e0e9e4;overflow:hidden}.track div{background:#149571;height:100%}[hidden]{display:none!important}
+@media(max-width:670px){main{padding:12px}.grid{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}article{padding:12px;margin:0}section,details{padding:13px}form{padding:14px}.entry{grid-template-columns:1fr 1fr}.entry button{justify-self:end}.add{width:100%}#query{max-width:none}.fields{gap:10px}th,td{padding:9px 3px;font-size:12px}.tools button,.btn{font-size:13px;padding:9px}label{font-size:13px}.note{font-size:11px}}
+</style></head><body>
+<header><main><div class="row"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#c3ef92"/><path d="M8 25V15m7 10V9m7 16v-6m7 6V12" stroke="#123e37" stroke-width="4"/></svg>PANAPETTY</div><span class="note">QUANT LAB &nbsp; / &nbsp; MANUAL</span></div>
+<div class="row"><div><h1>Weekly RSI journal</h1><p>NSE equity · Market cap above ₹10,000 Cr · RSI (14)</p></div><button class="add" onclick="openForm()">＋ Add signal</button></div></main></header>
+<main>
+<div id="stats" class="grid"></div>
+<section><h2>Does waiting for recovery help?</h2>
+<p class="hint">Compare recorded trades at RSI 40. Only entries with a known outcome count towards win rate and average return.</p>
+<table><thead><tr><th>Weekly signal</th><th>Logged</th><th>Closed</th><th>Net wins</th><th>Avg. net</th></tr></thead><tbody id="compare"></tbody></table>
+<div id="bottom" class="strip"></div>
+<small>For the bottom test, record the lowest price over all 40 sessions, even if the trade exited earlier.</small></section>
+<section><div class="row"><h2>Signal history</h2><input id="query" type="search" placeholder="Search by symbol" aria-label="Search by symbol"></div>
+<div id="history"></div></section>
+<section><h2>Save and transfer</h2><p class="hint">Keep the same file and browser. Moving the file or clearing browser data may hide your entries. Download a backup after each session. On another device, open this app and import that backup.</p><div class="tools"><button onclick="backup()">Save backup</button><label class="btn">Import backup<input hidden type="file" id="file" accept=".json,application/json"></label><button onclick="csv()">Export CSV</button></div><div role="status" id="status"></div></section>
+<details><summary>How to read a chart and log a signal</summary>
+<p>Use a completed weekly candle with RSI (14). Record the first close below 40 following a reading of 40 or more. For a recovery, log a separate signal when RSI reaches 40 or more after being below it. Skip repeat weeks on the same side. Use market cap on the signal date if available.</p>
+<p>Switch to daily candles. Use the following session’s open as entry. Count that session as day 1. Look for a 5% stop or 10% target, whichever happens first. If neither is touched, enter the close on day 40. For a gap through a stop, enter the opening fill. If the order is unclear, leave it pending. Record the lowest and highest prices over the full 40 sessions separately.</p>
+<p>Net return equals (exit ÷ entry − 1) × 100 minus your round-trip cost in percentage points. The default 0.4% is an editable assumption. Near bottom means the next 40 sessions never traded more than 5% below the signal close. The initial move below 40 is the only signal used for this statistic.</p>
+<p>Include unsuccessful signals. Today’s market cap can bias historical results. These are manually selected observations with no portfolio or capital constraints. The journal cannot check your chart, corporate actions or missing trades.</p></details>
+</main>
+<dialog id="modal"><form id="record" autocomplete="off">
+<div class="row"><h2 id="heading">Add signal</h2><button type="button" onclick="closeForm()" aria-label="Close">✕</button></div>
+<p class="hint">One entry per weekly crossing. You can add the outcome later.</p>
+<div class="fields">
+<label>NSE symbol<input name="symbol" placeholder="e.g. INFY" maxlength="30" required autocapitalize="characters"></label>
+<label>Week close date<input type="date" name="date" required></label>
+<label>Market cap (₹ Cr)<input type="number" name="cap" step="any" min="0" required inputmode="decimal" placeholder="15000"></label>
+<label>Cap source<select name="basis"><option value="then">At signal</option><option value="now">Today’s cap</option></select></label>
+<label class="wide">Weekly crossing<select name="side"><option value="down">Fell below 40</option><option value="up">Recovered to 40 or higher</option></select></label>
+<label>Weekly RSI (14)<input type="number" name="rsi" required min="0" max="100" step="any" inputmode="decimal"></label>
+<label>Signal close ₹<input name="close" type="number" min=".0001" step="any" required inputmode="decimal"></label>
+</div>
+<div class="sub">Follow-up · optional</div>
+<div class="fields">
+<label>Next open ₹<input name="entry" type="number" step="any" min=".0001" inputmode="decimal"></label>
+<label>Total costs %<input name="cost" type="number" step="any" min="0" max="100" inputmode="decimal" value="0.4" required></label></div>
+<div id="levels" class="strip"></div>
+<div class="fields">
+<label class="wide">First outcome within 40 sessions<select name="hit"><option value="pending">Pending or unclear</option><option value="stop">Stop first (−5%)</option><option value="target">Target first (+10%)</option><option value="time">Neither · exit at session 40</option></select></label>
+<label class="wide" id="exitLabel"><span id="exitTitle">Actual exit ₹</span><input name="fill" type="number" min=".0001" step="any" inputmode="decimal"></label>
+<label>40-session low ₹<input name="low" type="number" step="any" min=".0001" inputmode="decimal"></label>
+<label>40-session high ₹<input name="high" type="number" step="any" min=".0001" inputmode="decimal"></label>
+<label class="wide">Notes<textarea name="notes" rows="2" maxlength="1000" placeholder="Sector, reason for fall, chart observations…"></textarea></label></div>
+<div class="footer"><div id="err" role="alert" class="error"></div><div class="row"><button type="button" id="del">Delete</button><button type="button" onclick="closeForm()">Cancel</button><button class="go" type="submit">Save signal</button></div></div>
+</form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),form=$('record'),field=k=>form.elements.namedItem(k),key='panapetty.manual.v1',fields=['symbol','date','cap','basis','side','rsi','close','entry','cost','hit','fill','low','high','notes'];
+let data=[],editing=-1,canSave=true;
+const id=r=>r.symbol+'|'+r.date, money=n=>'₹'+n.toFixed(2), pct=n=>Number.isFinite(n)?n.toFixed(2)+'%':'—',esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function exit(r){return r.hit==='pending'?null:+r.fill||r.entry*(r.hit==='target'?1.10:.95)}
+function net(r){return exit(r)===null?null:Math.round(((exit(r)/r.entry-1)*100-r.cost)*1e8)/1e8}
+function validate(r){
+ if(!r||fields.some(k=>typeof r[k]!=='string'))return 'Incomplete record.';
+ if(!/^[A-Z0-9][A-Z0-9&._-]{0,29}$/.test(r.symbol))return 'Use the NSE ticker symbol.';
+ if(!/^\d{4}-\d\d-\d\d$/.test(r.date)||!Number.isFinite(Date.parse(r.date))||new Date(r.date).toISOString().slice(0,10)!==r.date||r.date>field('date').max)return 'Check the signal date.';
+ if(!['then','now'].includes(r.basis)||!['up','down'].includes(r.side)||!['stop','target','time','pending'].includes(r.hit))return 'Unknown selection.';
+ for(const k of ['cap','rsi','close','cost','entry','fill','low','high']){
+ if(r[k]===''&&['entry','fill','low','high'].includes(k))continue;
+ if(!r[k].trim()||!Number.isFinite(+r[k])||+r[k]<0||(!['cost','rsi'].includes(k)&&+r[k]===0))return 'Check '+k+'.';}
+ if(+r.cap<=10000)return 'Market cap must exceed ₹10,000 crore.';
+ if(+r.cost>100||+r.rsi>100||(+r.rsi<40)!==(r.side==='down'))return 'Check RSI direction and cost.';
+ if(r.hit!=='pending'&&!r.entry)return 'Enter the next session open.';
+ if(r.hit==='time'&&!r.fill)return 'Enter the close on session 40.';
+ if(r.hit==='pending'&&r.fill)return 'Select an outcome before entering the exit.';
+ let lo=+r.low,hi=+r.high,price=exit(r),e=+r.entry;
+ if(lo&&hi&&lo>hi)return 'Low exceeds high.';
+ if([e,price].some(p=>p&&((lo&&p<lo-1e-7)||(hi&&p>hi+1e-7))))return 'Check the entry and exit against the 40-session range.';
+ if((r.hit==='stop'&&lo>e*.95+1e-7)||(r.hit==='target'&&hi&&hi<e*1.1-1e-7)||(r.hit==='time'&&((lo&&lo<=e*.95+1e-7)||hi>=e*1.1-1e-7||price<=e*.95+1e-7||price>=e*1.1-1e-7)))return 'Outcome conflicts with the stop or target levels.';
+ if((r.hit==='stop'&&price>e*.95+.0051)||(r.hit==='target'&&price<e*1.1-.0051))return 'Check the actual fill against the selected level.';
+ return '';
+}
+function metrics(a){let v=a.map(net).filter(x=>x!==null);return [a.length,v.length,pct(100*v.filter(x=>x>0).length/v.length),pct(v.reduce((x,y)=>x+y,0)/v.length)]}
+function render(){
+ let down=data.filter(r=>r.side==='down'),up=data.filter(r=>r.side==='up'),studied=down.filter(r=>r.low),near=studied.filter(r=>+r.low>=.95*r.close).length,rate=near*100/studied.length,m=metrics(data);
+ $('stats').innerHTML=['Signals logged','Closed trades','Net win rate','Near bottom'].map((s,i)=>'<article><small>'+s+'</small><strong>'+[m[0],m[1],m[2],pct(rate)][i]+'</strong></article>').join('');
+ $('compare').innerHTML=[down,up].map((a,i)=>'<tr><td>'+['Below 40','Recovery'][i]+'</td>'+metrics(a).map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('');
+ $('bottom').innerHTML='<b>'+(studied.length?near+' of '+studied.length+' signals stayed within 5% on the downside':'Was the signal near the bottom?')+'</b><p class="hint">'+(studied.length?'Based on completed 40-session lows for downward crossings.':'Add a 40-session low to a below-40 signal to find out.')+'</p><div class="track"><div style="width:'+(rate||0)+'%"></div></div>';
+ let visible=data.map((r,i)=>({r,i})).filter(({r})=>r.symbol.includes($('query').value.toUpperCase().trim())).sort((a,b)=>b.r.date.localeCompare(a.r.date));
+ $('history').innerHTML=visible.map(({r,i})=>'<div class="entry"><div><b>'+esc(r.symbol)+'</b><small>'+r.date+' · '+(r.basis==='now'?'Current cap':'Historical cap')+'</small></div><div>RSI '+esc(r.rsi)+'<small>'+(r.side==='down'?'Below 40':'Recovery')+' · '+money(+r.close)+'</small></div><div class="'+(net(r)>0?'good':'')+'"><b>'+(net(r)===null?'Pending':pct(net(r)))+'</b><small>'+({pending:'Awaiting outcome',stop:'Stop',target:'Target',time:'Time exit'})[r.hit]+'</small></div><button onclick="openForm('+i+')">View / edit</button></div>').join('')||(data.length?'No matching symbols.':'<div class="empty"><h2>Start with one weekly crossing</h2><p>Check your chart at the end of the week. Enter the symbol, date, market cap, RSI and closing price.</p><button class="go" onclick="openForm()">Add first signal</button></div>');
+}
+function levels(){
+ let e=+field('entry').value,h=field('hit').value;
+ $('levels').textContent=e?'Stop '+money(e*.95)+'  ·  Target '+money(e*1.1):'Enter the next open to calculate the 5% stop and 10% target.';
+ $('exitLabel').hidden=h==='pending';field('fill').required=h==='time';
+ $('exitTitle').textContent=h==='time'?'Session 40 close ₹':'Actual fill ₹ (leave blank for the calculated level)';
+}
+function openForm(i=-1){editing=i;form.reset();if(i>=0)fields.forEach(k=>field(k).value=data[i][k]);$('heading').textContent=i<0?'Add signal':'Edit signal';$('del').hidden=i<0;$('err').textContent='';levels();$('modal').showModal();$('modal').scrollTop=0}
+function closeForm(){$('modal').close()}
+function status(s,bad=false){$('status').textContent=s;$('status').className=bad?'error':'hint'}
+function store(){
+ render();
+ try{if(!canSave)throw Error();localStorage.setItem(key,JSON.stringify(data));status('Saved in this browser · '+data.length+' signals')}
+ catch{canSave=false;status('Browser storage unavailable. Save a backup before closing.',true);alert('Your changes are in memory only. Use Save backup before closing this page.')}
+}
+field('date').max=new Date(Date.now()+19800000).toISOString().slice(0,10);
+form.oninput=()=>{$('err').textContent='';levels()};
+field('hit').onchange=()=>{field('fill').value='';levels()};
+form.onsubmit=e=>{e.preventDefault();let r=Object.fromEntries(new FormData(form));r.symbol=r.symbol.trim().toUpperCase();if(r.hit==='pending')r.fill='';
+ let err=validate(r)|| (data.some((a,i)=>i!==editing&&id(a)===id(r))?'This symbol and date already exist. Edit the saved signal.':'');
+ if(err){$('err').textContent=err;return}
+ if(editing<0)data.push(r);else data[editing]=r;
+ $('query').value='';closeForm();store()};
+$('del').onclick=()=>{if(editing>=0&&confirm('Delete this signal?')){data.splice(editing,1);closeForm();store()}};
+$('query').oninput=render;
+function download(s,ext){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:ext==='json'?'application/json':'text/csv;charset=utf-8'}));a.download='Panapetty-'+field('date').max+'.'+ext;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
+function backup(){download(JSON.stringify({format:key,records:data},null,2),'json')}
+function csv(){let quote=x=>'"'+String(x).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"';download('\uFEFF'+[[...fields,'exitPrice','netPercent'],...data.map(r=>[...fields.map(k=>r[k]),exit(r)??'',net(r)??''])].map(a=>a.map(v=>typeof v==='number'?v:quote(v)).join(',')).join('\r\n'),'csv')}
+function check(a){if(!Array.isArray(a)||a.some(r=>validate(r))||new Set(a.map(id)).size!==a.length)throw Error('Invalid records');return a}
+$('file').onchange=async e=>{let file=e.target.files[0];e.target.value='';if(!file)return;try{
+ let obj=JSON.parse(await file.text());if(obj.format!==key)throw Error();
+ let incoming=check(obj.records),all=new Map(data.map(r=>[id(r),r])),changed=0;
+ for(let r of incoming){if(all.has(id(r))&&fields.some(k=>all.get(id(r))[k]!==r[k]))changed++;all.set(id(r),r)}
+ if(confirm('Add '+(all.size-data.length)+' signals and replace '+changed+' matching entries with backup values? Other entries stay.')){data=[...all.values()];$('query').value='';store()}
+ }catch{status('Invalid backup. Choose a JSON backup from this app. Nothing imported.',true)}};
+try{data=check(JSON.parse(localStorage.getItem(key)||'[]'));status('Local journal · '+data.length+' signals')}catch{canSave=false;status('Storage unavailable or unreadable. Use a backup for this session.',true)}
+render();
+</script></body></html>
